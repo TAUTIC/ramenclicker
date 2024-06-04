@@ -1,0 +1,22 @@
+<html>
+<head>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+        <script src="script.js"></script>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.0.2/css/bootstrap.min.css"></link>
+</head>
+<body>
+<div class="px-3">
+  <div>Bank: <span id="bank">[0]</span></div>
+  <div>Rate: <span id="rate">[0]</span>/s</div>
+<div>Click Power: <span id="clickPower">[0]</span></div>
+<div> Upgrade Cost: <span id="upgradeCost">[0]</span>
+  <span id="upgrade" class="btn btn-danger btn-sm" onclick="upgrade()">Upgrade</span>
+</div>
+<div> Auto Clickers: <span id="clickers">[0]</span> Cost: <span id="clickerCost">[0]</span>
+  <span id="autoClicker" class="btn btn-danger btn-sm" onclick="buyAutoClicker()">+</span>
+</div>
+<div id="clicker" class="btn btn-primary" onclick="clicker_click()">Click me</div>
+</div>
+<div id="deleteSave" style="margin-top: 20px; margin-left:10px;" class="btn btn-warning btn-sm" onclick="deleteSave()">Delete Save</div>
+</body>
+</html>
