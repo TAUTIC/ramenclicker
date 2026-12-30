@@ -1,22 +1,146 @@
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-        <script src="script.js"></script>
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.0.2/css/bootstrap.min.css"></link>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17130f">
+  <meta name="description" content="Build a tiny ramen stand into the neighborhood's favorite noodle empire.">
+  <title>Midnight Ramen Club — Noodle, noodle, noodle.</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-<div class="px-3">
-  <div>Bank: <span id="bank">[0]</span></div>
-  <div>Rate: <span id="rate">[0]</span>/s</div>
-<div>Click Power: <span id="clickPower">[0]</span></div>
-<div> Upgrade Cost: <span id="upgradeCost">[0]</span>
-  <span id="upgrade" class="btn btn-danger btn-sm" onclick="upgrade()">Upgrade</span>
-</div>
-<div> Auto Clickers: <span id="clickers">[0]</span> Cost: <span id="clickerCost">[0]</span>
-  <span id="autoClicker" class="btn btn-danger btn-sm" onclick="buyAutoClicker()">+</span>
-</div>
-<div id="clicker" class="btn btn-primary" onclick="clicker_click()">Click me</div>
-</div>
-<div id="deleteSave" style="margin-top: 20px; margin-left:10px;" class="btn btn-warning btn-sm" onclick="deleteSave()">Delete Save</div>
+  <div class="game-shell">
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="Midnight Ramen Club home">
+        <span class="brand-icon" aria-hidden="true">湯</span>
+        <span class="brand-copy"><span>MIDNIGHT</span><span>RAMEN CLUB</span></span>
+      </a>
+      <div class="topbar-right">
+        <span id="saveStatus" class="save-status"><span class="save-dot" aria-hidden="true"></span><span id="saveLabel">Autosaved</span></span>
+        <details id="saveMenu" class="save-menu">
+          <summary>Save tools</summary>
+          <div class="save-menu-popover">
+            <button id="exportButton" class="text-button" type="button">Export save</button>
+            <button id="importButton" class="text-button" type="button">Import save</button>
+            <span class="menu-divider" aria-hidden="true"></span>
+            <button id="resetButton" class="text-button" type="button">Reset game</button>
+          </div>
+        </details>
+        <input id="importFile" type="file" accept=".json,application/json" hidden>
+      </div>
+    </header>
+
+    <main>
+      <section class="welcome-row" aria-label="Restaurant status">
+        <div>
+          <p class="eyebrow">YOUR LITTLE CORNER OF TOKYO</p>
+          <h1>One bowl at a time<span class="title-period">.</span></h1>
+          <p class="welcome-note">It’s a quiet night. Let’s make some noodles.</p>
+        </div>
+        <div class="rank-chip"><span class="rank-star" aria-hidden="true">✳</span><span>RANK <strong id="rankName">STREET STALL</strong></span></div>
+      </section>
+
+      <section class="game-grid" aria-label="Ramen shop game">
+        <div class="main-column">
+          <section class="earnings-panel panel">
+            <div class="earnings-heading">
+              <div>
+                <p class="eyebrow">TONIGHT’S TAKE</p>
+                <div class="bank-line"><span id="bank" class="bank-value">0</span><span class="currency-label">broth</span></div>
+              </div>
+              <div class="rate-pill"><span class="live-dot" aria-hidden="true"></span><span id="rate">0 broth</span><span class="rate-unit">/ sec</span></div>
+            </div>
+            <div class="panel-rule"></div>
+            <div class="bowl-stage">
+              <div class="steam steam-one" aria-hidden="true"></div>
+              <div class="steam steam-two" aria-hidden="true"></div>
+              <button id="serveButton" class="bowl-button" type="button" aria-label="Serve a bowl of ramen">
+                <span class="bowl-glow" aria-hidden="true"></span>
+                <span class="bowl-emoji" aria-hidden="true">🍜</span>
+                <span class="bowl-rim" aria-hidden="true"></span>
+              </button>
+              <p class="tap-hint">FRESH NOODLES, MADE BY HAND</p>
+              <p id="clickHint" class="click-hint">Click anywhere on the bowl to serve</p>
+              <div id="mascotDisplay" class="mascot-display" role="group" aria-label="Unlocked ramen mascots" hidden></div>
+              <p id="mascotSummary" class="mascot-summary" hidden></p>
+              <p id="mascotNext" class="mascot-next"></p>
+            </div>
+            <div class="panel-rule"></div>
+            <div class="earnings-footer">
+              <div class="footer-stat">
+                <span class="footer-icon" aria-hidden="true">✳</span>
+                <span><span class="footer-label">PER BOWL</span><strong id="clickPower">1 broth</strong></span>
+              </div>
+              <span class="footer-separator" aria-hidden="true"></span>
+              <div class="footer-stat">
+                <span class="footer-icon clicks-icon" aria-hidden="true">↗</span>
+                <span><span class="footer-label">BOWLS SERVED</span><strong id="clickCount">0</strong></span>
+              </div>
+              <span class="footer-separator" aria-hidden="true"></span>
+              <div class="footer-stat">
+                <span class="footer-icon spice-icon" aria-hidden="true">✿</span>
+                <span><span class="footer-label">SPICE</span><strong id="spiceCount">0</strong></span>
+              </div>
+            </div>
+          </section>
+
+          <section class="progress-panel panel" aria-labelledby="progressTitle">
+            <div class="section-heading progress-heading">
+              <div>
+                <p class="eyebrow">A LITTLE GOES A LONG WAY</p>
+                <h2 id="progressTitle">Next neighborhood favorite</h2>
+              </div>
+              <span id="milestoneLabel" class="milestone-label">0 / 100</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-label="Progress to next restaurant rank" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <span id="milestoneProgress" class="progress-fill"></span>
+            </div>
+            <div class="progress-foot"><span id="nextRank">Save up for your first noodle cart</span><span id="lifetimeEarned">0 lifetime broth</span></div>
+          </section>
+
+          <section class="prestige-panel panel" aria-labelledby="prestigeTitle">
+            <div class="prestige-art" aria-hidden="true">✿</div>
+            <div class="prestige-copy">
+              <p class="eyebrow">WHEN YOU’RE READY FOR A NEW CHAPTER</p>
+              <h2 id="prestigeTitle">Open a new location</h2>
+              <p>Start fresh with your own little shop. Bring your spice with you; every pinch makes future bowls more valuable.</p>
+              <div class="prestige-reward"><span aria-hidden="true">✿</span><span id="prestigeReward">Earn spice after your first 10M broth run</span></div>
+            </div>
+            <button id="prestigeButton" class="prestige-button" type="button" disabled>Not yet</button>
+          </section>
+        </div>
+
+        <aside class="shop-panel panel" aria-labelledby="shopTitle">
+          <div class="shop-header">
+            <div>
+              <p class="eyebrow">GROW THE LITTLE SHOP</p>
+              <h2 id="shopTitle">The kitchen</h2>
+            </div>
+            <span class="shop-sparkle" aria-hidden="true">✳</span>
+          </div>
+          <div class="shop-rule"></div>
+          <div id="shopList" class="shop-list" aria-label="Kitchen upgrades"></div>
+          <div class="shop-rule bottom-rule"></div>
+          <section class="click-upgrade">
+            <div class="upgrade-emblem" aria-hidden="true">🔪</div>
+            <div class="upgrade-copy">
+              <p class="eyebrow">A LITTLE PRACTICE</p>
+              <h3>Sharper knives</h3>
+              <p id="upgradeDescription">Serve bigger bowls by hand.</p>
+            </div>
+            <button id="upgradeButton" class="upgrade-button" type="button">
+              <span id="upgradeCost" class="upgrade-cost">25</span>
+              <span class="upgrade-currency">broth</span>
+            </button>
+          </section>
+          <div class="shop-note"><span aria-hidden="true">☾</span> Your kitchen keeps cooking while you’re away.</div>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="page-footer"><span>MADE WITH A LITTLE BROTH & A LOT OF HEART</span><span>YOUR PROGRESS SAVES AUTOMATICALLY</span></footer>
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </div>
 </body>
 </html>
