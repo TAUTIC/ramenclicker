@@ -26,7 +26,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-button { font: inherit; }
+button { font: inherit; touch-action: manipulation; }
 button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent-light); outline-offset: 4px; }
 
 .game-shell { max-width: 1160px; min-height: 100vh; margin: 0 auto; padding: 0 40px; }
@@ -76,7 +76,7 @@ h1, h2, h3, p { margin-top: 0; }
 .rate-unit { color: #8b977f; font-size: 9px; }
 .panel-rule, .shop-rule { height: 1px; background: var(--line); }
 .bowl-stage { position: relative; display: grid; min-height: 267px; align-content: center; justify-items: center; padding-top: 9px; }
-.bowl-button { position: relative; display: grid; width: 180px; height: 165px; place-items: center; overflow: visible; border: 0; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.bowl-button { position: relative; display: grid; width: 180px; height: 165px; place-items: center; overflow: visible; border: 0; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
 .bowl-button:focus-visible { outline: none; }
 .bowl-button:focus-visible .bowl-emoji { filter: drop-shadow(0 0 22px #f6aa76a0); }
 .bowl-glow { position: absolute; width: 160px; height: 145px; border-radius: 50%; background: radial-gradient(ellipse, #a94e2422 0, #a94e240c 43%, transparent 73%); transition: transform 220ms, opacity 220ms; }

@@ -47,6 +47,7 @@ const elements = {
   rate: document.getElementById("rate"),
   clickPower: document.getElementById("clickPower"),
   clickCount: document.getElementById("clickCount"),
+  clickHint: document.getElementById("clickHint"),
   spiceCount: document.getElementById("spiceCount"),
   rankName: document.getElementById("rankName"),
   progressTitle: document.getElementById("progressTitle"),
@@ -529,6 +530,10 @@ function serveBowl() {
   state.clickCount += 1;
   earn(earnings);
 
+  if (state.clickCount === 1) {
+    elements.clickHint.textContent = "Your first bowl! Broth added above.";
+  }
+
   const text = document.createElement("span");
   text.className = "float-text";
   text.textContent = `+${formatValue(earnings)}`;
@@ -537,6 +542,7 @@ function serveBowl() {
   elements.bowlStage.appendChild(text);
   text.addEventListener("animationend", () => text.remove(), { once: true });
   render();
+  if (state.clickCount === 1) saveGame();
 }
 
 function buyBuilding(id) {
